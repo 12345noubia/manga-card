@@ -4,10 +4,14 @@ services:
     env: node
     plan: free
     region: oregon
-    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install
+    buildCommand: cd frontend && npm install --production=false && npm run build && cd ../backend && npm install --production=false
     startCommand: cd backend && npm start
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 10000
+      - key: MANGADEX_API
+        value: https://api.mangadex.org
+      - key: JIKAN_API
+        value: https://api.jikan.moe/v4
